@@ -47,7 +47,7 @@ const DEFAULT_SLIDES = [
 ];
 
 export default function GalleryHero({
-  eyebrow = 'THE GALLERY',
+  eyebrow = 'The Gallery',
   titleTop = 'A Visual Journey',
   titleBottomPrefix = 'Through ',
   titleAccent = 'Our Events',

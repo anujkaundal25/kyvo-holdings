@@ -48,7 +48,7 @@ const icons = {
 };
 
 function ServicesHero({
-  eyebrow = 'OUR EVENT SERVICES',
+  eyebrow = 'Our Event Services',
   titleTop = 'Everything your event',
   titleBottomPrefix = 'needs, ',
   titleAccent = 'under one roof',

@@ -13,7 +13,7 @@
 @layer components {
   .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
   .section { @apply py-20 sm:py-28; }
-  .section-badge { @apply inline-flex items-center whitespace-nowrap rounded-full border px-5 py-1.5 font-script text-xl leading-none normal-case tracking-normal; }
+  .section-badge { @apply inline-flex items-center whitespace-nowrap rounded-full border px-5 py-1.5 font-script text-base leading-none normal-case tracking-normal; }
   .section-badge-light { @apply border-brass/30 bg-white/60 text-brass; }
   .section-badge-dark { @apply border-white/25 bg-white/5 text-[#e8c27a]; }
   .heading-single { @apply bg-clip-text text-transparent; -webkit-text-fill-color: transparent; }
