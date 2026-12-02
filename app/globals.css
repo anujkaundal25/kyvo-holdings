@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-pearl text-ink font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display; letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid #b88a44; outline-offset: 3px; }
+  ::selection { background: #e8d5ad; color: #1c0f1f; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
+  .section { @apply py-20 sm:py-28; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-sm px-7 py-3.5 text-sm font-medium tracking-wide transition duration-300; }
+  .btn-gold { @apply btn bg-champagne text-ink hover:bg-white; }
+  .btn-claret { @apply btn bg-claret text-champagne-soft hover:bg-claret-light; }
+  .btn-outline-light { @apply btn border border-champagne/60 text-champagne-soft hover:bg-champagne hover:text-ink; }
+  .btn-outline-dark { @apply btn border border-claret text-claret hover:bg-claret hover:text-champagne-soft; }
+  .arch { @apply overflow-hidden rounded-t-full; }
+  .field { @apply w-full rounded-sm border border-mist bg-white px-4 py-3 text-[15px] text-ink placeholder:text-plum/60 transition focus:border-claret focus:outline-none focus:ring-2 focus:ring-claret/20; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
