@@ -6,6 +6,7 @@ import { GiLinkedRings } from 'react-icons/gi';
 import { BsBuilding } from 'react-icons/bs';
 import { RiDrinks2Line } from 'react-icons/ri';
 import { LuPartyPopper } from 'react-icons/lu';
+import SectionBadge from '@/components/others/SectionBadge';
 
 const DEFAULT_SLIDES = [
   {
@@ -128,14 +129,7 @@ export default function GalleryHero({
       <div className="container-x relative z-10 grid items-center gap-14 lg:grid-cols-12 lg:gap-6">
         {/* LEFT COLUMN */}
         <div className="lg:col-span-5">
-          {/* Eyebrow with Flanking Gold Lines */}
-          <div className="flex items-center gap-3.5">
-            <span className="h-px w-8 bg-champagne/60" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#e8c27a] sm:text-xs">
-              {eyebrow}
-            </span>
-            <span className="h-px w-8 bg-champagne/60" />
-          </div>
+          <SectionBadge dark>{eyebrow}</SectionBadge>
 
           {/* Display Serif Headline + Italic Gold Accent */}
           <h1 className="mt-6 font-display text-4xl leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
