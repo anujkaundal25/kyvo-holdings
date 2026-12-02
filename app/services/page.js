@@ -10,6 +10,7 @@ import {
   FiArrowUpRight,
   FiPlus,
 } from 'react-icons/fi';
+
 import PageHero from '@/components/others/PageHero';
 import SafeImage from '@/components/others/SafeImage';
 import SectionHeading from '@/components/others/SectionHeading';
@@ -25,7 +26,7 @@ export const metadata = {
 };
 
 const extras = [
-  { title: 'Décor and florals', tag: 'Atmosphere' },
+  { title: 'Decor and florals', tag: 'Atmosphere' },
   { title: 'Catering and bar service', tag: 'Hospitality' },
   { title: 'Entertainment and music', tag: 'Ambiance' },
   { title: 'Photography and video', tag: 'Documentation' },
@@ -47,7 +48,6 @@ const icons = {
 export default function ServicesPage() {
   return (
     <main className="overflow-x-clip bg-pearl">
-      {/* 1. PAGE HERO */}
       <PageHero
         badge="Plan with confidence"
         title="Everything your event needs, under one roof"
@@ -56,7 +56,6 @@ export default function ServicesPage() {
         alt="Beautifully set reception tables"
       />
 
-      {/* 2. STICKY QUICK-JUMP SERVICE INDEX BAR */}
       <nav
         aria-label="Service directory"
         className="sticky top-20 z-30 border-b border-plum/15 bg-white/90 backdrop-blur-md"
@@ -65,31 +64,28 @@ export default function ServicesPage() {
           <span className="mr-3 shrink-0 text-[10px] font-medium uppercase tracking-[0.22em] text-brass">
             Directory:
           </span>
-          {services.map((s, i) => (
+          {services.map((service, index) => (
             <a
-              key={s.slug}
-              href={`#${s.slug}`}
+              key={service.slug}
+              href={`#${service.slug}`}
               className="group inline-flex shrink-0 items-center gap-2 border border-plum/15 bg-pearl/60 px-3.5 py-1.5 text-xs tracking-wide text-plum transition-all duration-300 hover:border-claret-deep hover:bg-claret-deep hover:text-champagne-soft"
             >
               <span className="font-display italic text-brass group-hover:text-champagne">
-                0{i + 1}
+                0{index + 1}
               </span>
-              <span>{s.title}</span>
+              <span>{service.title}</span>
             </a>
           ))}
         </div>
       </nav>
 
-      {/* 3. ALTERNATING EDITORIAL SERVICE SHOWCASES */}
       <section className="section relative">
-        {/* Faint Ambient Champagne Glow */}
         <div
           aria-hidden
           className="pointer-events-none absolute right-0 top-40 h-[520px] w-[520px] rounded-full bg-champagne/20 blur-3xl"
         />
 
         <div className="container-x relative z-10">
-          {/* Top Editorial Bar */}
           <div className="mb-16 flex flex-col justify-between gap-4 border-b border-plum/15 pb-8 sm:flex-row sm:items-end">
             <div>
               <SectionBadge>Our services</SectionBadge>
@@ -98,48 +94,40 @@ export default function ServicesPage() {
               </p>
             </div>
             <span className="text-xs uppercase tracking-[0.22em] text-plum/60">
-              01 — 0{services.length} Core Disciplines
+              01 - 0{services.length} Core Disciplines
             </span>
           </div>
 
           <div className="space-y-28 sm:space-y-36">
-            {services.map((s, i) => {
-              const Icon = icons[s.iconName] || FiStar;
-              const flip = i % 2 === 1;
-              const num = `0${i + 1}`;
+            {services.map((service, index) => {
+              const Icon = icons[service.iconName] || FiStar;
+              const flip = index % 2 === 1;
+              const num = `0${index + 1}`;
 
               return (
                 <article
-                  key={s.slug}
-                  id={s.slug}
+                  key={service.slug}
+                  id={service.slug}
                   className="group relative grid scroll-mt-36 items-center gap-12 lg:grid-cols-12 lg:gap-16"
                 >
-                  {/* IMAGE COLUMN WITH OFFSET ARCHITECTURAL FRAME */}
                   <div className={`lg:col-span-6 ${flip ? 'lg:order-2' : ''}`}>
                     <div className="relative mx-auto max-w-xl lg:max-w-none">
-                      {/* Offset Brass Wireframe Outline */}
                       <div
                         aria-hidden
                         className={`pointer-events-none absolute -bottom-4 h-full w-full border border-brass/45 transition-transform duration-500 group-hover:translate-x-1 group-hover:translate-y-1 ${
                           flip ? '-left-4 sm:-left-6' : '-right-4 sm:-right-6'
                         }`}
                       />
-
-                      {/* Main Image Container */}
                       <div className="relative overflow-hidden border border-brass/30 bg-claret-deep shadow-[0_24px_55px_-15px_rgba(28,15,31,0.25)]">
                         <SafeImage
-                          src={s.image}
-                          alt={`${s.title} by Kyvo Holdings`}
+                          src={service.image}
+                          alt={`${service.title} by Kyvo Holdings`}
                           className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105"
                         />
-
-                        {/* Inner Champagne Hairline Border */}
                         <div
                           aria-hidden
                           className="pointer-events-none absolute inset-3 border border-champagne/30"
                         />
-
-                        {/* Floating Plate Index Tag */}
                         <div className="absolute left-5 top-5 border border-champagne/40 bg-ink/80 px-3.5 py-1.5 backdrop-blur-sm">
                           <span className="font-display text-xs italic tracking-wider text-champagne">
                             Service {num}
@@ -149,9 +137,7 @@ export default function ServicesPage() {
                     </div>
                   </div>
 
-                  {/* CONTENT COLUMN */}
                   <div className={`relative lg:col-span-6 ${flip ? 'lg:order-1 lg:pr-4' : 'lg:pl-4'}`}>
-                    {/* Oversized Faint Watermark Numeral */}
                     <span
                       aria-hidden
                       className="pointer-events-none absolute -top-10 right-0 select-none font-display text-[8rem] leading-none text-claret-deep/[0.04]"
@@ -159,7 +145,6 @@ export default function ServicesPage() {
                       {num}
                     </span>
 
-                    {/* Arched Medallion + Eyebrow Row */}
                     <div className="flex items-center gap-4">
                       <span className="flex h-14 w-12 items-center justify-center rounded-t-full border border-brass/40 bg-claret-deep text-champagne shadow-md transition-transform duration-300 group-hover:-translate-y-0.5">
                         <Icon size={22} aria-hidden />
@@ -174,41 +159,36 @@ export default function ServicesPage() {
                       </div>
                     </div>
 
-                    {/* Service Title */}
                     <h2 className="mt-6 text-3xl leading-[1.15] sm:text-4xl">
-                      <HeadingText text={s.title} />
+                      <HeadingText text={service.title} />
                     </h2>
 
-                    {/* Gold Hairline Rule */}
                     <div className="mt-4 h-px w-14 bg-brass/50 transition-all duration-500 group-hover:w-24" />
 
-                    {/* Summary */}
                     <p className="mt-5 text-base leading-relaxed text-plum/90 sm:text-lg">
-                      {s.summary}
+                      {service.summary}
                     </p>
 
-                    {/* Structured Feature Checklist Box */}
                     <div className="mt-7 border border-plum/12 bg-white/85 p-6 shadow-sm">
                       <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.22em] text-brass">
-                        What’s Included
+                        What&apos;s Included
                       </p>
                       <ul className="grid gap-3.5 sm:grid-cols-2">
-                        {s.features.map((f) => (
-                          <li key={f} className="flex items-start gap-2.5 text-sm text-plum">
+                        {service.features.map((feature) => (
+                          <li key={feature} className="flex items-start gap-2.5 text-sm text-plum">
                             <FiCheck className="mt-0.5 shrink-0 text-brass" aria-hidden />
-                            <span>{f}</span>
+                            <span>{feature}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    {/* Direct Inquiry Link */}
                     <div className="mt-7">
                       <Link
-                        href={`/contact?service=${encodeURIComponent(s.title)}`}
+                        href={`/contact?service=${encodeURIComponent(service.title)}`}
                         className="group/link inline-flex items-center gap-2 border-b border-claret-deep pb-1 text-sm font-medium text-claret-deep transition-colors hover:border-brass hover:text-brass"
                       >
-                        <span>Inquire about {s.title.toLowerCase()}</span>
+                        <span>Inquire about {service.title.toLowerCase()}</span>
                         <FiArrowUpRight
                           size={15}
                           aria-hidden
@@ -224,9 +204,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 4. ENGRAVED "FINISHING TOUCHES" DARK SHOWCASE */}
       <section className="section relative overflow-hidden bg-claret-deep text-champagne-soft">
-        {/* Radial Plum & Champagne Glow */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
@@ -254,26 +232,23 @@ export default function ServicesPage() {
           </div>
 
           <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-            {extras.map(({ title, tag }, idx) => (
+            {extras.map(({ title, tag }, index) => (
               <li
                 key={title}
                 className="group relative border border-champagne/25 bg-white/[0.02] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-champagne/60 hover:bg-white/[0.05]"
               >
-                {/* Inner Subtle Hairline */}
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-1.5 border border-champagne/5 transition-colors duration-300 group-hover:border-champagne/20"
                 />
-
                 <div className="flex items-center justify-between">
                   <span className="font-display text-xs italic text-champagne/75">
-                    0{idx + 1}
+                    0{index + 1}
                   </span>
                   <span className="text-[10px] uppercase tracking-[0.2em] text-champagne/50">
                     {tag}
                   </span>
                 </div>
-
                 <div className="mt-5 flex items-start justify-between gap-3">
                   <span className="font-display text-xl leading-snug text-champagne-soft group-hover:text-white">
                     {title}
@@ -290,7 +265,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 5. CTA SECTION */}
       <CTASection
         title="Not sure which service fits?"
         text="Describe your event and we will recommend the right level of support."

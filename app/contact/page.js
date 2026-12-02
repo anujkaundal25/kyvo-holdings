@@ -12,7 +12,10 @@ export const metadata = {
 
 const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`;
 
-export default function ContactPage() {
+export default function ContactPage({ searchParams }) {
+  const selectedService = typeof searchParams?.service === 'string'
+    ? searchParams.service
+    : '';
   const details = [
     { icon: FiUser, label: 'Contact person', value: site.contactPerson },
     { icon: FiMapPin, label: 'Address', value: `${site.street}, ${site.cityLine}`, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}` },
@@ -52,7 +55,7 @@ export default function ContactPage() {
               ))}
             </ul>
           </div>
-          <ContactForm />
+          <ContactForm selectedService={selectedService} />
         </div>
       </section>
 

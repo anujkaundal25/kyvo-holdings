@@ -18,8 +18,11 @@ export function validate(v) {
   return e;
 }
 
-export default function ContactForm() {
-  const [values, setValues] = useState(initial);
+export default function ContactForm({ selectedService = '' }) {
+  const [values, setValues] = useState(() => ({
+    ...initial,
+    message: selectedService ? `I am interested in ${selectedService}. ` : '',
+  }));
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
@@ -53,7 +56,10 @@ export default function ContactForm() {
       });
       if (!res.ok) throw new Error('Request failed');
       setStatus('success');
-      setValues(initial);
+      setValues({
+        ...initial,
+        message: selectedService ? `I am interested in ${selectedService}. ` : '',
+      });
       setTouched({});
     } catch {
       setStatus('error');
