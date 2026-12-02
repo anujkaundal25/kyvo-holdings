@@ -42,12 +42,12 @@ export default function Navbar() {
           : 'border-b border-white/25 bg-[#1c0f1f]'
       }`}
     >
-      <div className="container-x flex h-20 items-center justify-between">
+      <div className="mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <Link href="/" className="group flex items-center gap-3" aria-label="Kyvo Holdings home">
-          <span className="flex h-10 w-10 items-center justify-center rounded-t-full border border-champagne/70 font-display text-lg text-champagne transition group-hover:bg-champagne group-hover:text-ink">
+          {/* <span className="flex h-10 w-10 items-center justify-center rounded-t-full border border-champagne/70 font-display text-lg text-champagne transition group-hover:bg-champagne group-hover:text-ink">
             K
-          </span>
-          <span className="font-display text-xl leading-none text-champagne-soft">
+          </span> */}
+          <span className="font-display text-[30px] font-black leading-none text-champagne-soft">
             Kyvo <span className="text-champagne/70">Holdings LLC</span>
           </span>
         </Link>
