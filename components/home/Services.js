@@ -6,7 +6,7 @@ import { services } from '@/lib/data';
 
 export default function Services() {
   return (
-    <section className="section relative overflow-hidden bg-mist/60">
+    <section id="services" className="section relative scroll-mt-28 overflow-hidden bg-mist/60">
       {/* Subtle Top & Bottom Architectural Hairlines */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brass/35 to-transparent" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brass/35 to-transparent" />
@@ -50,6 +50,7 @@ export default function Services() {
           {services.map((service, index) => (
             <div
               key={service.slug}
+              id={service.slug}
               className={`group relative transition-transform duration-500 ${
                 index % 3 === 1 ? 'lg:translate-y-6' : ''
               }`}

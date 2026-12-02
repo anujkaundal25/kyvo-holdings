@@ -32,7 +32,10 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const isActive = (href) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+  const isActive = (href) => {
+    const route = href.split('#')[0] || '/';
+    return route === '/' ? pathname === '/' : pathname === route || pathname.startsWith(`${route}/`);
+  };
 
   return (
     <header

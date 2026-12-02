@@ -30,7 +30,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-3 text-sm">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href="/services" className="transition hover:text-champagne">{s.title}</Link>
+                <Link href={`/#${s.slug}`} className="transition hover:text-champagne">{s.title}</Link>
               </li>
             ))}
           </ul>

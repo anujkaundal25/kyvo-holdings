@@ -5,7 +5,7 @@ import SectionHeading from '@/components/others/SectionHeading';
 import { galleryItems } from '@/lib/data';
 
 export default function GalleryPreview() {
-  const featured = [galleryItems[6], galleryItems[4], galleryItems[1], galleryItems[2]];
+  const featured = galleryItems;
 
   return (
     <section className="section relative overflow-hidden bg-pearl">

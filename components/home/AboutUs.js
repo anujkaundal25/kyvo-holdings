@@ -46,7 +46,7 @@ export default function AboutUs() {
 
             {/* Primary Arch Photo */}
             <Arch
-              src={img.about}
+              src="/about1.webp"
               alt="Ceremony arch decorated with flowers"
               className="relative z-10 aspect-[3/4] w-full shadow-[0_24px_50px_-15px_rgba(28,15,31,0.22)]"
             />
@@ -60,7 +60,7 @@ export default function AboutUs() {
             {/* Bottom-Right Mat-Framed Secondary Photo */}
             <div className="absolute -bottom-8 -right-4 z-20 hidden w-44 border border-brass/30 bg-white p-2 shadow-[0_18px_40px_-10px_rgba(28,15,31,0.25)] transition-transform duration-500 hover:-translate-y-1 sm:block lg:-right-10 lg:w-48">
               <SafeImage
-                src={img.aboutB}
+                src="/about2.webp"
                 alt="Guests enjoying a celebration dinner"
                 className="aspect-square w-full object-cover"
               />

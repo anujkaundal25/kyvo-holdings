@@ -200,7 +200,7 @@ function ServicesHero({
             {/* Main Tall Arch Frame */}
             <div className="relative z-10 h-[430px] w-[290px] overflow-hidden rounded-t-full border-2 border-[#e8c27a]/85 bg-[#2a122e] shadow-[0_25px_65px_rgba(0,0,0,0.75)] sm:h-[500px] sm:w-[345px] lg:h-[530px] lg:w-[365px]">
               <SafeImage
-                src={image}
+                src="/service.webp"
                 alt={alt}
                 className="h-full w-full object-cover object-center transition duration-700 hover:scale-105"
               />

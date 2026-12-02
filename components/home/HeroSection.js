@@ -11,9 +11,9 @@ import SectionBadge from '@/components/others/SectionBadge';
 
 export default function HeroSection() {
   const images = {
-    left: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=90",
-    center: "https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=90",
-    right: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=90",
+    left: "/home1.webp",
+    center: "/home2.webp",
+    right: "/home3.webp",
   };
 
   return (

@@ -7,44 +7,9 @@ import { BsBuilding } from 'react-icons/bs';
 import { RiDrinks2Line } from 'react-icons/ri';
 import { LuPartyPopper } from 'react-icons/lu';
 import SectionBadge from '@/components/others/SectionBadge';
-
-const DEFAULT_SLIDES = [
-  {
-    src: '/images/gallery-tent.jpg',
-    alt: 'Tented candlelit reception with string lights and floral centerpieces',
-    caption: 'Tented Evening Reception',
-  },
-  {
-    src: '/images/gallery-florals.jpg',
-    alt: 'Candlelit wedding table centerpiece with vibrant florals',
-    caption: 'Candlelit Floral Table',
-  },
-  {
-    src: '/images/gallery-confetti.jpg',
-    alt: 'Evening party celebration with confetti and dynamic lighting',
-    caption: 'Late-Night Celebration',
-  },
-  {
-    src: '/images/gallery-banquet.jpg',
-    alt: 'Grand banquet room prepared for an event',
-    caption: 'Ballroom & Banquet Styling',
-  },
-  {
-    src: '/images/gallery-gala.jpg',
-    alt: 'Corporate gala dinner with warm ambient lighting',
-    caption: 'Corporate Gala Evening',
-  },
-  {
-    src: '/images/gallery-cocktail.jpg',
-    alt: 'Cocktail reception setup with glassware and warm glow',
-    caption: 'Cocktail Hour & Lounge',
-  },
-  {
-    src: '/images/gallery-arch.jpg',
-    alt: 'Floral ceremony arch for a wedding celebration',
-    caption: 'Ceremony Floral Arch',
-  },
-];
+import GalleryGrid from '@/components/others/GalleryGrid';
+import SectionHeading from '@/components/others/SectionHeading';
+import { galleryItems } from '@/lib/data';
 
 export default function GalleryHero({
   eyebrow = 'The Gallery',
@@ -54,7 +19,7 @@ export default function GalleryHero({
   text = 'Explore a collection of unforgettable celebrations, from elegant weddings to dynamic corporate events.',
   ctaLabel = 'Explore the Gallery',
   ctaHref = '#portfolio-grid',
-  slides = [],
+  slides = galleryItems,
 }) {
   const items =
     slides && slides.length > 0
@@ -63,7 +28,7 @@ export default function GalleryHero({
           alt: s.caption || s.alt || `Event highlight ${idx + 1}`,
           caption: s.caption || s.cat || `Event ${idx + 1}`,
         }))
-      : DEFAULT_SLIDES;
+      : galleryItems;
 
   const [activeIndex, setActiveIndex] = useState(0);
   const total = items.length;
@@ -80,7 +45,8 @@ export default function GalleryHero({
   const farRight = getItem(2);
 
   return (
-    <section className="relative overflow-hidden bg-[#19091c] pt-28 pb-24 text-champagne-soft sm:pt-36 sm:pb-28">
+    <>
+      <section className="relative overflow-hidden bg-[#19091c] pt-28 pb-24 text-champagne-soft sm:pt-36 sm:pb-28">
       {/* Deep Plum & Radial Claret Stage Lighting */}
       <div
         aria-hidden
@@ -374,6 +340,20 @@ export default function GalleryHero({
           </defs>
         </svg>
       </div>
-    </section>
+      </section>
+
+      <section id="portfolio-grid" className="section bg-pearl">
+        <div className="container-x">
+          <SectionHeading
+            badge="Our portfolio"
+            title="Explore the moments"
+            text="Browse weddings, corporate events, private parties and celebrations from our collection."
+          />
+          <div className="mt-10">
+            <GalleryGrid items={galleryItems} />
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
