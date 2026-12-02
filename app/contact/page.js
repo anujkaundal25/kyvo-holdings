@@ -361,10 +361,7 @@ function ContactHero({ image, alt }) {
   );
 }
 
-export default function ContactPage({ searchParams }) {
-  const selectedService =
-    typeof searchParams?.service === 'string' ? searchParams.service : '';
-
+export default function ContactPage() {
   const details = [
     { icon: FiUser, label: 'Contact person', value: site.contactPerson },
     {
@@ -466,7 +463,7 @@ export default function ContactPage({ searchParams }) {
                   Tell us about your occasion
                 </h3>
               </div>
-              <ContactForm selectedService={selectedService} />
+              <ContactForm />
             </div>
           </div>
         </div>

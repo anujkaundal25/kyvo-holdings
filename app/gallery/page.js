@@ -94,7 +94,7 @@ export default function GalleryHero({
 
       <div className="container-x relative z-10 grid items-center gap-14 lg:grid-cols-12 lg:gap-6">
         {/* LEFT COLUMN */}
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <SectionBadge dark>{eyebrow}</SectionBadge>
 
           {/* Display Serif Headline + Italic Gold Accent */}
@@ -160,7 +160,7 @@ export default function GalleryHero({
         </div>
 
         {/* RIGHT COLUMN: 3D STAGE CAROUSEL + GLOWING GOLD RING + CONTROLS */}
-        <div className="relative lg:col-span-7">
+        <div className="relative min-w-0 lg:col-span-7">
           <div className="relative mx-auto flex max-w-[680px] flex-col items-center">
             {/* Stage Platform & Cards Container */}
             <div className="relative flex h-[380px] w-full items-center justify-center sm:h-[430px]">

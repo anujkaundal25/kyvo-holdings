@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FiCheckCircle, FiAlertCircle, FiSend } from 'react-icons/fi';
 import HeadingText from './HeadingText';
 
@@ -19,6 +19,7 @@ export function validate(v) {
 }
 
 export default function ContactForm({ selectedService = '' }) {
+  const [service, setService] = useState(selectedService);
   const [values, setValues] = useState(() => ({
     ...initial,
     message: selectedService ? `I am interested in ${selectedService}. ` : '',
@@ -26,6 +27,17 @@ export default function ContactForm({ selectedService = '' }) {
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
+
+  useEffect(() => {
+    const queryService = new URLSearchParams(window.location.search).get('service');
+    if (!queryService) return;
+
+    setService(queryService);
+    setValues((current) => ({
+      ...current,
+      message: `I am interested in ${queryService}. `,
+    }));
+  }, []);
 
   const update = (name, value) => {
     const next = { ...values, [name]: value };
@@ -58,7 +70,7 @@ export default function ContactForm({ selectedService = '' }) {
       setStatus('success');
       setValues({
         ...initial,
-        message: selectedService ? `I am interested in ${selectedService}. ` : '',
+        message: service ? `I am interested in ${service}. ` : '',
       });
       setTouched({});
     } catch {
