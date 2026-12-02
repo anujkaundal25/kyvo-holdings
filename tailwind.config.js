@@ -13,7 +13,7 @@ module.exports = {
         plum: '#6b5b66',
       },
       fontFamily: {
-        display: ['Georgia', 'Times New Roman', 'serif'],
+        display: ['var(--font-heading)', 'Georgia', 'serif'],
         script: ['var(--font-great-vibes)', 'cursive'],
         sans: ['var(--font-poppins)', 'sans-serif'],
       },

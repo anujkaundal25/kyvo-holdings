@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { FiCheckCircle, FiAlertCircle, FiSend } from 'react-icons/fi';
+import HeadingText from './HeadingText';
 
 const eventTypes = ['Wedding', 'Corporate event', 'Private party', 'Celebration', 'Event management only', 'Something else'];
 const initial = { name: '', email: '', phone: '', eventType: '', date: '', guests: '', message: '', website: '' };
@@ -78,7 +79,9 @@ export default function ContactForm() {
     return (
       <div role="status" className="flex flex-col items-start gap-4 bg-white p-8 sm:p-10">
         <FiCheckCircle size={40} className="text-brass" aria-hidden />
-        <h3 className="text-3xl text-claret-deep">Message sent</h3>
+        <h3 className="text-3xl">
+          <HeadingText text="Message sent" />
+        </h3>
         <p className="leading-relaxed text-plum">
           Thank you for reaching out. Kevin will review your details and reply within one business day.
         </p>

@@ -3,6 +3,8 @@ import { FiArrowRight, FiCheck } from 'react-icons/fi';
 import Arch from '@/components/Arch';
 import SafeImage from '@/components/SafeImage';
 import SectionHeading from '@/components/SectionHeading';
+import HeadingText from '@/components/HeadingText';
+import SectionBadge from '@/components/SectionBadge';
 import ServiceCard from '@/components/ServiceCard';
 import CTASection from '@/components/CTASection';
 import { img, services, reasons, process, galleryItems } from '@/lib/data';
@@ -23,11 +25,11 @@ export default function HomePage() {
         <div className="absolute -left-40 top-20 h-[28rem] w-[28rem] rounded-full bg-claret/50 blur-3xl" aria-hidden />
         <div className="container-x relative grid items-end gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-8">
           <div className="pb-4 lg:pb-24">
-            <div className="flex items-center gap-3 bg-[#e8d5ad] w-fit rounded-full px-4 py-1">
-              <h4 className="animate-rise text-base text-[#1c0f1f]">Event planning and management in Chicago</h4>
+            <div className="animate-rise">
+              <SectionBadge dark>Event planning in Chicago</SectionBadge>
             </div>
             <h1 className="animate-rise mt-5 text-[2.6rem] leading-[1.05] text-champagne-soft [animation-delay:120ms] sm:text-6xl lg:text-7xl">
-              Gatherings people talk about long after the last toast
+              <HeadingText text="Gatherings people talk about long after the last toast" dark />
             </h1>
             <p className="animate-rise mt-7 max-w-lg text-lg leading-relaxed text-champagne-soft/75 [animation-delay:240ms]">
               Kyvo Holdings plans weddings, corporate events, private parties and celebrations, handling every detail so you can enjoy your own event.
@@ -58,6 +60,7 @@ export default function HomePage() {
           </div>
           <div>
             <SectionHeading
+              badge="Our story"
               title="Your vision, organised and brought to life"
               text="Kyvo Holdings LLC is a Chicago event planning company built on a simple idea: a great event should feel effortless to host. We listen first, plan carefully and stay beside you from the first call to the final goodbye."
             />
@@ -77,7 +80,7 @@ export default function HomePage() {
       <section className="bg-mist/60 section">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading title="Services for every kind of occasion" text="Choose a complete plan or the support you need most. Each service is shaped around your guests, your venue and your budget." />
+            <SectionHeading badge="Our services" title="Services for every kind of occasion" text="Choose a complete plan or the support you need most. Each service is shaped around your guests, your venue and your budget." />
             <Link href="/services" className="inline-flex items-center gap-2 text-claret transition hover:text-brass">
               All services <FiArrowRight aria-hidden />
             </Link>
@@ -91,11 +94,11 @@ export default function HomePage() {
       {/* Why choose us */}
       <section className="bg-claret-deep section">
         <div className="container-x">
-          <SectionHeading dark title="Why clients choose Kyvo Holdings" text="Planning an event is a lot to carry. Here is how we make it lighter." />
+          <SectionHeading badge="Why Kyvo" dark title="Why clients choose Kyvo Holdings" text="Planning an event is a lot to carry. Here is how we make it lighter." />
           <div className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {reasons.map((r) => (
               <div key={r.title} className="border-t border-champagne/30 pt-6">
-                <h3 className="text-2xl text-champagne">{r.title}</h3>
+                <h3 className="text-2xl"><HeadingText text={r.title} dark /></h3>
                 <p className="mt-3 leading-relaxed text-champagne-soft/75">{r.text}</p>
               </div>
             ))}
@@ -106,12 +109,12 @@ export default function HomePage() {
       {/* How it works */}
       <section className="section">
         <div className="container-x">
-          <SectionHeading align="center" title="How we work with you" text="A clear path from first conversation to event day." />
+          <SectionHeading badge="Our process" align="center" title="How we work with you" text="A clear path from first conversation to event day." />
           <ol className="mt-14 grid gap-8 md:grid-cols-4">
             {process.map((p, i) => (
               <li key={p.title} className="relative">
                 <span className="flex h-12 w-12 items-center justify-center rounded-t-full bg-claret font-display text-lg text-champagne">{i + 1}</span>
-                <h3 className="mt-5 text-2xl text-claret-deep">{p.title}</h3>
+                <h3 className="mt-5 text-2xl"><HeadingText text={p.title} /></h3>
                 <p className="mt-2 leading-relaxed text-plum">{p.text}</p>
               </li>
             ))}
@@ -123,7 +126,7 @@ export default function HomePage() {
       <section className="pb-20 sm:pb-28">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading title="A look at our events" />
+            <SectionHeading badge="Our work" title="A look at our events" />
             <Link href="/gallery" className="inline-flex items-center gap-2 text-claret transition hover:text-brass">
               Full gallery <FiArrowRight aria-hidden />
             </Link>

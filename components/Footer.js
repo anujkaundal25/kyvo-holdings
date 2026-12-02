@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
 import { navLinks, services, site } from '@/lib/data';
+import HeadingText from './HeadingText';
 
 export default function Footer() {
   return (
@@ -14,7 +15,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-lg text-champagne">Explore</h3>
+          <h3 className="text-lg"><HeadingText text="Explore" dark /></h3>
           <ul className="mt-4 space-y-3 text-sm">
             {navLinks.map((l) => (
               <li key={l.href}>
@@ -25,7 +26,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-lg text-champagne">Services</h3>
+          <h3 className="text-lg"><HeadingText text="Services" dark /></h3>
           <ul className="mt-4 space-y-3 text-sm">
             {services.map((s) => (
               <li key={s.slug}>
@@ -36,7 +37,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-lg text-champagne">Get in touch</h3>
+          <h3 className="text-lg"><HeadingText text="Get in touch" dark /></h3>
           <ul className="mt-4 space-y-4 text-sm">
             <li className="flex gap-3"><FiMapPin className="mt-0.5 shrink-0 text-champagne" aria-hidden /> <span>{site.street}<br />{site.cityLine}</span></li>
             <li className="flex gap-3"><FiPhone className="mt-0.5 shrink-0 text-champagne" aria-hidden /> <a href={site.phoneHref} className="transition hover:text-champagne">{site.phone}</a></li>

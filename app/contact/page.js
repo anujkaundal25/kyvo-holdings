@@ -1,6 +1,8 @@
 import { FiMapPin, FiPhone, FiMail, FiUser, FiClock } from 'react-icons/fi';
 import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
+import HeadingText from '@/components/HeadingText';
+import SectionBadge from '@/components/SectionBadge';
 import { img, site } from '@/lib/data';
 
 export const metadata = {
@@ -22,6 +24,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        badge="We are here to help"
         title="Let us talk about your event"
         text="Send a message or call. We will reply within one business day with ideas and next steps."
         image={img.pageHero.contact}
@@ -31,7 +34,8 @@ export default function ContactPage() {
       <section className="section">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
-            <h2 className="text-3xl text-claret-deep sm:text-4xl">Contact details</h2>
+            <div className="mb-4"><SectionBadge>Get in touch</SectionBadge></div>
+            <h2 className="text-3xl sm:text-4xl"><HeadingText text="Contact details" /></h2>
             <ul className="mt-8 space-y-7">
               {details.map(({ icon: Icon, label, value, href }) => (
                 <li key={label} className="flex gap-4">
@@ -54,7 +58,8 @@ export default function ContactPage() {
 
       <section className="pb-20 sm:pb-28">
         <div className="container-x">
-          <h2 className="mb-6 text-3xl text-claret-deep sm:text-4xl">Find us</h2>
+          <div className="mb-4"><SectionBadge>Visit us</SectionBadge></div>
+          <h2 className="mb-6 text-3xl sm:text-4xl"><HeadingText text="Find us" /></h2>
           <div className="overflow-hidden bg-mist">
             <iframe
               title="Kyvo Holdings LLC location on Google Maps"

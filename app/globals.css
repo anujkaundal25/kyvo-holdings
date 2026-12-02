@@ -5,7 +5,7 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body { @apply bg-pearl text-ink font-sans antialiased; }
-  h1, h2, h3, h4, h5, h6 { @apply font-script; }
+  h1, h2, h3, h4, h5, h6 { @apply font-display; }
   :focus-visible { outline: 2px solid #b88a44; outline-offset: 3px; }
   ::selection { background: #e8d5ad; color: #1c0f1f; }
 }
@@ -13,6 +13,12 @@
 @layer components {
   .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
   .section { @apply py-20 sm:py-28; }
+  .section-badge { @apply inline-flex items-center whitespace-nowrap rounded-full border px-5 py-1.5 font-script text-xl leading-none normal-case tracking-normal; }
+  .section-badge-light { @apply border-brass/30 bg-white/60 text-brass; }
+  .section-badge-dark { @apply border-white/25 bg-white/5 text-[#e8c27a]; }
+  .heading-single { @apply bg-clip-text text-transparent; -webkit-text-fill-color: transparent; }
+  .heading-single-light { background-image: linear-gradient(90deg, #3d1121 0 48%, #b88a44 52% 100%); }
+  .heading-single-dark { background-image: linear-gradient(90deg, #f3e8d0 0 48%, #e8d5ad 52% 100%); }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-sm px-7 py-3.5 text-sm font-medium tracking-wide transition duration-300; }
   .btn-gold { @apply btn bg-champagne text-ink hover:bg-white; }
   .btn-claret { @apply btn bg-claret text-champagne-soft hover:bg-claret-light; }

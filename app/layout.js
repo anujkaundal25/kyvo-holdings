@@ -2,8 +2,14 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { site } from '@/lib/site';
-import { Great_Vibes, Poppins } from 'next/font/google';
+import { Cormorant_Garamond, Great_Vibes, Poppins } from 'next/font/google';
 
+const cormorantGaramond = Cormorant_Garamond({
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  subsets: ['latin'],
+  variable: '--font-heading',
+});
 const greatVibes = Great_Vibes({
   weight: '400',
   subsets: ['latin'],
@@ -56,7 +62,7 @@ const jsonLd = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${greatVibes.variable} ${poppins.variable}`}>
+      <body className={`${cormorantGaramond.variable} ${greatVibes.variable} ${poppins.variable}`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-champagne focus:px-4 focus:py-2">
           Skip to content

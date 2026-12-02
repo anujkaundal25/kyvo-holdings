@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FiCalendar, FiBriefcase, FiGift, FiHeart, FiStar, FiSettings } from 'react-icons/fi';
 import SafeImage from './SafeImage';
+import HeadingText from './HeadingText';
 
 const icons = {
   calendar: FiCalendar,
@@ -26,7 +27,9 @@ export default function ServiceCard({ service }) {
         </span>
       </div>
       <div className="flex flex-1 flex-col px-6 pb-7 pt-10">
-        <h3 className="text-2xl text-claret-deep">{service.title}</h3>
+        <h3 className="text-2xl">
+          <HeadingText text={service.title} />
+        </h3>
         <p className="mt-3 flex-1 leading-relaxed text-plum">{service.summary}</p>
         <Link href="/services" className="mt-6 inline-flex w-fit border-b border-brass pb-0.5 text-sm font-medium text-claret transition hover:text-brass">
           See what is included

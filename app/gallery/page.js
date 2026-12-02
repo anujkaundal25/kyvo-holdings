@@ -1,6 +1,7 @@
 import PageHero from '@/components/PageHero';
 import GalleryGrid from '@/components/GalleryGrid';
 import CTASection from '@/components/CTASection';
+import SectionBadge from '@/components/SectionBadge';
 import { galleryItems, img } from '@/lib/data';
 
 export const metadata = {
@@ -12,6 +13,7 @@ export default function GalleryPage() {
   return (
     <>
       <PageHero
+        badge="Celebrations, captured"
         title="Moments, styled and shared"
         text="Browse inspiration across weddings, corporate events, parties and celebrations."
         image={img.pageHero.gallery}
@@ -19,6 +21,9 @@ export default function GalleryPage() {
       />
       <section className="section">
         <div className="container-x">
+          <div className="mb-8">
+            <SectionBadge>Our portfolio</SectionBadge>
+          </div>
           <GalleryGrid items={galleryItems} />
         </div>
       </section>
