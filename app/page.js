@@ -23,7 +23,9 @@ export default function HomePage() {
         <div className="absolute -left-40 top-20 h-[28rem] w-[28rem] rounded-full bg-claret/50 blur-3xl" aria-hidden />
         <div className="container-x relative grid items-end gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-8">
           <div className="pb-4 lg:pb-24">
-            <p className="animate-rise text-base text-champagne">Event planning and management in Chicago</p>
+            <div className="flex items-center gap-3 bg-[#e8d5ad] w-fit rounded-full px-4 py-1">
+              <h4 className="animate-rise text-base text-[#1c0f1f]">Event planning and management in Chicago</h4>
+            </div>
             <h1 className="animate-rise mt-5 text-[2.6rem] leading-[1.05] text-champagne-soft [animation-delay:120ms] sm:text-6xl lg:text-7xl">
               Gatherings people talk about long after the last toast
             </h1>

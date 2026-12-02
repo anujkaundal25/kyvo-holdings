@@ -14,7 +14,8 @@ module.exports = {
       },
       fontFamily: {
         display: ['Georgia', 'Times New Roman', 'serif'],
-        sans: ['Trebuchet MS', 'Segoe UI', 'Arial', 'sans-serif'],
+        script: ['var(--font-great-vibes)', 'cursive'],
+        sans: ['var(--font-poppins)', 'sans-serif'],
       },
       keyframes: {
         rise: {
