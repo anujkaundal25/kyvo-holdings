@@ -10,6 +10,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hash, setHash] = useState('');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -20,6 +21,13 @@ export default function Navbar() {
 
   // Close the mobile menu after navigating
   useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    const updateHash = () => setHash(window.location.hash);
+    updateHash();
+    window.addEventListener('hashchange', updateHash);
+    return () => window.removeEventListener('hashchange', updateHash);
+  }, [pathname]);
 
   // Lock page scroll and allow Escape while the menu is open
   useEffect(() => {
@@ -34,8 +42,16 @@ export default function Navbar() {
   }, [open]);
 
   const isActive = (href) => {
-    const route = href.split('#')[0] || '/';
-    return route === '/' ? pathname === '/' : pathname === route || pathname.startsWith(`${route}/`);
+    const [route, anchor] = href.split('#');
+    const pageRoute = route || '/';
+    if (anchor) return pathname === pageRoute && hash === `#${anchor}`;
+
+    const activeAnchor = navLinks.some((link) => {
+      const [linkRoute, linkAnchor] = link.href.split('#');
+      return linkAnchor && pathname === (linkRoute || '/') && hash === `#${linkAnchor}`;
+    });
+    if (pageRoute === '/') return pathname === '/' && !activeAnchor;
+    return pathname === pageRoute || pathname.startsWith(`${pageRoute}/`);
   };
 
   return (
