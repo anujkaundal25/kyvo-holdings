@@ -46,7 +46,7 @@ export default function Navbar() {
             K
           </span>
           <span className="font-display text-xl leading-none text-champagne-soft">
-            Kyvo <span className="text-champagne/70">Holdings</span>
+            Kyvo <span className="text-champagne/70">Holdings LLC</span>
           </span>
         </Link>
 
