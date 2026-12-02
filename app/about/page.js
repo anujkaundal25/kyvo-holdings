@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { FiTarget, FiEye, FiHeart, FiShield, FiUsers, FiMail, FiPhone, FiArrowUpRight, FiCalendar, FiArrowRight } from 'react-icons/fi';
 import { IoDiamondOutline } from 'react-icons/io5';
-import Arch from '@/components/Arch';
-import SectionHeading from '@/components/SectionHeading';
-import HeadingText from '@/components/HeadingText';
-import SectionBadge from '@/components/SectionBadge';
-import CTASection from '@/components/CTASection';
+import Arch from '@/components/others/Arch';
+import SectionHeading from '@/components/others/SectionHeading';
+import HeadingText from '@/components/others/HeadingText';
+import SectionBadge from '@/components/others/SectionBadge';
+import CTASection from '@/components/home/CTASection';
 import { img, process, site } from '@/lib/data';
 
 export const metadata = {

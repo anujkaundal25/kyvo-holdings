@@ -3,14 +3,13 @@ import Link from "next/link";
 import {
   FiArrowRight,
   FiImage,
-  FiPhone,
-  FiMenu,
 } from "react-icons/fi";
 import { GiLinkedRings } from "react-icons/gi";
 import { BsBuilding } from "react-icons/bs";
 import { LuPartyPopper } from "react-icons/lu";
+import SectionBadge from '@/components/others/SectionBadge';
 
-export default function HomeHero() {
+export default function HeroSection() {
   const images = {
     left: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=90",
     center: "https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=90",
@@ -32,95 +31,19 @@ export default function HomeHero() {
         }}
       />
 
-      {/* TOP NAVIGATION */}
-      <header className="relative z-50 border-b border-white/[0.08]">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
-
-          {/* LOGO */}
-          <Link href="/" className="flex shrink-0 items-center gap-4">
-            <div className="flex h-[49px] w-[49px] items-center justify-center rounded-t-full rounded-b-sm border border-[#e8c27a] text-2xl font-serif text-[#f3d28e]">
-              K
-            </div>
-
-            <span className="font-serif text-xl text-white sm:text-2xl">
-              Kyvo Holdings LLC
-            </span>
-          </Link>
-
-          {/* DESKTOP MENU */}
-          <nav className="hidden items-center gap-8 lg:flex">
-            <Link
-              href="/"
-              className="relative text-sm font-medium text-[#f2d48e] after:absolute after:-bottom-4 after:left-0 after:h-[2px] after:w-full after:bg-[#e8c27a] after:shadow-[0_0_10px_#e8c27a]"
-            >
-              Home
-            </Link>
-
-            <Link href="/about" className="text-sm text-white/90 transition hover:text-[#e8c27a]">
-              About us
-            </Link>
-
-            <Link href="/services" className="text-sm text-white/90 transition hover:text-[#e8c27a]">
-              Services
-            </Link>
-
-            <Link href="/gallery" className="text-sm text-white/90 transition hover:text-[#e8c27a]">
-              Gallery
-            </Link>
-
-            <Link href="/contact" className="text-sm text-white/90 transition hover:text-[#e8c27a]">
-              Contact us
-            </Link>
-          </nav>
-
-          {/* RIGHT NAV */}
-          <div className="hidden items-center gap-8 lg:flex">
-            <a
-              href="tel:+13122213613"
-              className="flex items-center gap-3 text-sm text-white/90 transition hover:text-[#e8c27a]"
-            >
-              <FiPhone className="text-lg" />
-              +1 312-221-3613
-            </a>
-
-            <Link
-              href="/contact"
-              className="rounded-md bg-gradient-to-r from-[#e9c681] to-[#f5dda5] px-7 py-3.5 text-sm font-semibold text-[#211020] shadow-[0_5px_25px_rgba(232,194,122,.18)] transition hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(232,194,122,.35)]"
-            >
-              Plan your event
-            </Link>
-          </div>
-
-          {/* MOBILE MENU LINK */}
-          <Link
-            href="/contact"
-            className="flex items-center gap-2 rounded-md bg-[#e8c27a] px-4 py-3 text-sm font-semibold text-[#1a0b1d] lg:hidden"
-          >
-            <FiMenu size={17} />
-            Contact
-          </Link>
-        </div>
-      </header>
-
       {/* HERO CONTENT */}
-      <div className="relative z-10 mx-auto grid max-w-[1440px] items-center gap-12 px-5 pb-32 pt-16 sm:px-8 sm:pt-20 lg:grid-cols-2 lg:gap-8 lg:px-12 lg:pb-36 lg:pt-20">
+      <div className="relative z-10 mx-auto grid max-w-[1440px] items-center gap-12 px-5 pb-32 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-2 lg:gap-8 lg:px-12 lg:pb-36">
 
         {/* LEFT CONTENT */}
         <div className="relative z-20 max-w-[650px]">
 
           {/* EYEBROW */}
-          <div className="mb-7 flex items-center gap-3">
-            <span className="h-px w-9 bg-[#e8c27a]" />
-
-            <span className="text-[11px] font-semibold uppercase tracking-[0.23em] text-[#e8c27a] sm:text-sm">
-              Event Planning & Management in Chicago
-            </span>
-
-            <span className="h-px w-9 bg-[#e8c27a]" />
+          <div className="mb-7">
+            <SectionBadge dark>Event planning in Chicago</SectionBadge>
           </div>
 
           {/* HEADING */}
-          <h1 className="font-serif text-[42px] font-normal leading-[1.13] tracking-[-1.5px] text-white sm:text-5xl lg:text-[58px] xl:text-[64px]">
+          <h1 className="font-display text-[42px] font-normal leading-[1.13] tracking-[-1.5px] text-white sm:text-5xl lg:text-[58px] xl:text-[64px]">
             Gatherings people talk about
             <br />
 
@@ -211,7 +134,7 @@ export default function HomeHero() {
           <div className="absolute left-1/2 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d38b48]/20 blur-[100px]" />
 
           {/* LEFT IMAGE */}
-          <div className="relative z-10 -mr-7 mt-10 h-[260px] w-[115px] -rotate-[11deg] overflow-hidden rounded-tl-[65px] rounded-tr-2xl rounded-b-2xl border-2 border-[#e8c27a]/80 bg-[#30152b] shadow-[0_20px_55px_rgba(0,0,0,.65)] sm:-mr-9 sm:h-[355px] sm:w-[190px] sm:rounded-tl-[100px]">
+          <div className="relative z-10 -mr-7 mt-10 h-[260px] w-[115px] rotate-[11deg] overflow-hidden rounded-tl-[65px] rounded-tr-2xl rounded-b-2xl border-2 border-[#e8c27a]/80 bg-[#30152b] shadow-[0_20px_55px_rgba(0,0,0,.65)] sm:-mr-9 sm:h-[355px] sm:w-[190px] sm:rounded-tl-[100px]">
             <img
               src={images.left}
               alt="Elegant wedding banquet hall"
@@ -222,7 +145,7 @@ export default function HomeHero() {
           </div>
 
           {/* CENTER IMAGE */}
-          <div className="relative z-20 h-[325px] w-[145px] -rotate-[11deg] overflow-hidden rounded-[24px] border-2 border-[#f3d494] bg-[#30152b] shadow-[0_25px_65px_rgba(0,0,0,.75)] sm:h-[465px] sm:w-[240px]">
+          <div className="relative z-20 h-[325px] w-[145px] rotate-[11deg] overflow-hidden rounded-[24px] border-2 border-[#f3d494] bg-[#30152b] shadow-[0_25px_65px_rgba(0,0,0,.75)] sm:h-[465px] sm:w-[240px]">
             <img
               src={images.center}
               alt="Luxury floral wedding table arrangement"
@@ -233,7 +156,7 @@ export default function HomeHero() {
           </div>
 
           {/* RIGHT IMAGE */}
-          <div className="relative z-10 -ml-7 mt-12 h-[245px] w-[110px] -rotate-[11deg] overflow-hidden rounded-2xl border-2 border-[#e8c27a]/80 bg-[#30152b] shadow-[0_20px_55px_rgba(0,0,0,.65)] sm:-ml-9 sm:h-[340px] sm:w-[185px]">
+          <div className="relative z-10 -ml-7 mt-12 h-[245px] w-[110px] rotate-[11deg] overflow-hidden rounded-2xl border-2 border-[#e8c27a]/80 bg-[#30152b] shadow-[0_20px_55px_rgba(0,0,0,.65)] sm:-ml-9 sm:h-[340px] sm:w-[185px]">
             <img
               src={images.right}
               alt="Live event celebration with colorful lights"

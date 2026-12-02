@@ -1,7 +1,7 @@
-import PageHero from '@/components/PageHero';
-import GalleryGrid from '@/components/GalleryGrid';
-import CTASection from '@/components/CTASection';
-import SectionBadge from '@/components/SectionBadge';
+import PageHero from '@/components/others/PageHero';
+import GalleryGrid from '@/components/others/GalleryGrid';
+import CTASection from '@/components/home/CTASection';
+import SectionBadge from '@/components/others/SectionBadge';
 import { galleryItems, img } from '@/lib/data';
 
 export const metadata = {

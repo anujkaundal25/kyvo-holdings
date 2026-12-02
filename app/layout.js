@@ -1,6 +1,6 @@
 import './globals.css';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import Navbar from '@/components/ui/Navbar';
+import Footer from '@/components/ui/Footer';
 import { site } from '@/lib/site';
 import { Cormorant_Garamond, Great_Vibes, Poppins } from 'next/font/google';
 

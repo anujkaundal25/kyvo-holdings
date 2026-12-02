@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
 import { navLinks, services, site } from '@/lib/data';
-import HeadingText from './HeadingText';
+import HeadingText from '../others/HeadingText';
 
 export default function Footer() {
   return (

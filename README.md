@@ -15,7 +15,9 @@ npm run build && npm start
 ## Where to edit
 - `lib/data.js` – business details, services, gallery items and **every image URL** (Unsplash IDs)
 - `tailwind.config.js` – colour palette and fonts
-- `components/` – Navbar, Footer, ContactForm, GalleryGrid, etc.
+- `components/home/` – homepage sections
+- `components/others/` – shared and inner-page components
+- `components/ui/` – shared Navbar and Footer
 
 ## Contact form email
 The form validates in the browser and again in `app/api/contact/route.js`.

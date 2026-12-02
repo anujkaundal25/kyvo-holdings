@@ -1,8 +1,8 @@
 import { FiMapPin, FiPhone, FiMail, FiUser, FiClock } from 'react-icons/fi';
-import PageHero from '@/components/PageHero';
-import ContactForm from '@/components/ContactForm';
-import HeadingText from '@/components/HeadingText';
-import SectionBadge from '@/components/SectionBadge';
+import PageHero from '@/components/others/PageHero';
+import ContactForm from '@/components/others/ContactForm';
+import HeadingText from '@/components/others/HeadingText';
+import SectionBadge from '@/components/others/SectionBadge';
 import { img, site } from '@/lib/data';
 
 export const metadata = {
